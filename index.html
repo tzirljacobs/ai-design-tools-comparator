@@ -24,6 +24,23 @@
     .hint{color:var(--muted);font-size:0.9rem}
     #about{padding:2rem 1rem;background:#0e141d;border-top:1px solid #243044;margin-top:1rem}
     #about h2{margin-top:0}
+  @media(max-width:800px){
+ nav strong,.sticky-head{display:none}
+
+ h1{font-size:22px}
+ .controls>*{min-width:0;max-width:100%;min-height:44px}
+ .controls input{width:100%}
+ #categorySelect{flex:1 1 55%}#priceSelect{width:35%}
+ .count{display:flex;align-items:center;font-size:12px}
+ #rows{padding:0 14px}
+ .row{display:grid;grid-template-columns:1fr auto;border:1px solid #334456;background:#121821;padding:16px;margin:14px 0;border-radius:16px;gap:10px}
+ .row>div:first-child{font-size:19px}
+ .row>div:nth-child(4){grid-area:1/2;color:#72e6c2;font-size:14px}
+ .row>div:nth-child(2),.row>div:nth-child(3){grid-column:1/-1;color:#d3deed}
+ .row>div{min-width:0;overflow-wrap:anywhere}
+ .badge{white-space:normal}
+ .row a{display:inline-block;padding:10px 0}
+ }
   </style>
 </head>
 <body>
@@ -262,7 +279,7 @@ function render() {
       <div>${t.what || ''}</div>
       <div>${(t.stage || []).map(s => `<span class="badge">${s}</span>`).join('')}</div>
       <div>${t.price || ''}</div>
-      <div><a href="${t.url}" target="_blank" rel="noopener noreferrer">Open ↗</a></div>
+      <div><a href="${t.url}" target="_blank" rel="noopener noreferrer">Open tool →</a></div>
     `;
     rowsEl.appendChild(row);
   });
