@@ -3,94 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Design Tools Comparator</title>
+  <title>AI Design Tool Finder &amp; Comparator</title>
   <meta name="description" content="Compare AI tools across all UX/UI & web design stages." />
-  <style>
-    :root{--bg:#0b0f14;--panel:#121821;--ink:#fff;--muted:#aab3c2;--chip:#192231;--brand:#64d2ff}
-    *{box-sizing:border-box}
-    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);margin:0}
-    header,footer{padding:1rem;background:var(--panel)}
-    .wrap{max-width:1200px;margin:0 auto}
-    h1{margin:0;font-size:1.6rem}
-    .controls{margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center}
-    input,select{padding:0.45rem 0.55rem;border-radius:8px;border:1px solid #2a3240;background:var(--chip);color:var(--ink)}
-    button{padding:0.45rem 0.8rem;border-radius:8px;border:1px solid #2a3240;background:var(--brand);color:#000;cursor:pointer}
-    .grid{display:grid;grid-template-columns:1.4fr 2fr 1.2fr 1fr auto;gap:1rem;align-items:start}
-    .row{border-top:1px solid #243044;padding:1rem 0}
-    .badge{background:var(--chip);padding:2px 8px;border-radius:999px;font-size:0.75rem;margin:2px;display:inline-block;white-space:nowrap}
-    a{color:var(--brand)}
-    .count{margin-left:auto;color:var(--muted);font-size:0.9rem}
-    .sticky-head{position:sticky;top:0;background:var(--bg);padding-top:0.5rem}
-    .hint{color:var(--muted);font-size:0.9rem}
-    #about{padding:2rem 1rem;background:#0e141d;border-top:1px solid #243044;margin-top:1rem}
-    #about h2{margin-top:0}
-  @media(max-width:800px){
- nav strong,.sticky-head{display:none}
-
- h1{font-size:22px}
- .controls>*{min-width:0;max-width:100%;min-height:44px}
- .controls input{width:100%}
- #categorySelect{flex:1 1 55%}#priceSelect{width:35%}
- .count{display:flex;align-items:center;font-size:12px}
- #rows{padding:0 14px}
- .row{display:grid;grid-template-columns:1fr auto;border:1px solid #334456;background:#121821;padding:16px;margin:14px 0;border-radius:16px;gap:10px}
- .row>div:first-child{font-size:19px}
- .row>div:nth-child(4){grid-area:1/2;color:#72e6c2;font-size:14px}
- .row>div:nth-child(2),.row>div:nth-child(3){grid-column:1/-1;color:#d3deed}
- .row>div{min-width:0;overflow-wrap:anywhere}
- .badge{white-space:normal}
- .row a{display:inline-block;padding:10px 0}
- }
-  </style>
+  <link rel="stylesheet" href="/finder.css">
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <nav style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
-      <strong>AI Design Tools Comparator</strong>
-      <div style="display:flex;gap:1rem;font-size:0.9rem">
-        <a href="#about">About</a>
-        <a href="#rows">Tools</a>
-        <a href="#" onclick="document.getElementById('exportBtn').click()">Export</a>
-      </div>
-    </nav>
-
-    <h1>AI Design Tools Comparator</h1>
-    <p class="hint">Search, pick a stage, or choose a price. The full list displays by default.</p>
-<p class="hint">Last updated: December 03 2026 · 47 tools and growing</p>
-
-    <div class="controls">
-      <input id="search" placeholder="Search tools..." />
-      <select id="categorySelect" title="Filter by stage"></select>
-      <select id="priceSelect" title="Filter by price">
-        <option value="">Any price</option>
-        <option>Free</option>
-        <option>Freemium</option>
-        <option>Paid</option>
-        <option>Enterprise</option>
-      </select>
-      <button id="resetBtn">Reset</button>
-      <button id="exportBtn">Export CSV</button>
-      <div class="count" id="count"></div>
-    </div>
+ <div class="wrap">
+  <nav><strong><span class="mark">✳</span> Design Tools</strong><a href="#about">Stage guide ↓</a></nav>
+  <h1>Find the right <em>AI tool.</em></h1>
+  <p>Start with a design task. Pick up to three tools to compare side by side.</p>
+  <div class="tasks" aria-label="Popular tasks"></div>
+  <div class="controls">
+   <input id="search" type="search" aria-label="Search tools" placeholder="Search tools or tasks…">
+   <select id="categorySelect" aria-label="Design stage"></select>
+   <select id="priceSelect" aria-label="Pricing"><option value="">Any price</option><option>Free</option><option>Freemium</option><option>Paid</option><option>Enterprise</option></select>
+   <button id="resetBtn">Reset</button>
   </div>
+ </div>
 </header>
-
 <main class="wrap">
-  <div class="grid sticky-head" style="font-weight:bold;border-bottom:1px solid #243044;padding-bottom:0.5rem">
-    <div>Tool</div>
-    <div>Description</div>
-    <div>Stages</div>
-    <div>Price</div>
-    <div>Link</div>
-  </div>
-  <div id="rows"></div>
+ <div class="bar"><strong id="count" aria-live="polite"></strong><button id="exportBtn">Export CSV ↓</button></div>
+ <div id="rows"></div>
+ <div id="tray" hidden><span id="summary"></span><button id="compare">Compare</button><button id="clear">Clear</button></div>
+ <dialog aria-label="Compare tools"><div class="bar"><h2>Compare tools</h2><button id="close">Close ×</button></div><div id="choices"></div><p>Pricing is indicative. Check each provider for current plans.</p></dialog>
 </main>
-
 <section id="about">
   <div class="wrap">
-    <h2>About & Categories</h2>
-    <p class="hint">This comparator groups AI tools across the full UX/UI & web design lifecycle.</p>
+    <h2>Design stage guide</h2>
+    <p class="hint">This catalogue includes AI products and supporting design resources. Check current pricing with each provider. CSV export includes all filtered results.</p>
     <ul>
       <li><strong>Competitor & Market Research</strong> – problem framing, competitive scan</li>
       <li><strong>User Research & Requirements</strong> – interviews, surveys, requirements</li>
@@ -259,7 +200,7 @@ function filtered() {
   const selPrice = priceSelect.value;
   return data.tools.filter(t => {
     if (q) {
-      const hay = (t.name + ' ' + (t.what || '')).toLowerCase();
+      const hay = ([t.name, t.what, ...t.stage].join(' ')).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     if (selStage && !(t.stage || []).includes(selStage)) return false;
@@ -268,22 +209,72 @@ function filtered() {
   });
 }
 
+const selected = new Set();
+const byId = id => document.getElementById(id);
+const dialog = document.querySelector('dialog');
+const tasks = document.querySelector('.tasks');
+for (const [label, index] of [['Research users',1],['Wireframe',3],['Prototype',5],['Test usability',6],['Build a site',9]]) {
+  const btn = document.createElement('button');
+  btn.textContent = label;
+  btn.value = data.stages[index];
+  btn.onclick = () => {
+    categorySelect.value = categorySelect.value === btn.value ? '' : btn.value;
+    render();
+  };
+  tasks.append(btn);
+}
+
+function card(tool, comparing=false) {
+  const el = document.createElement('article');
+  el.innerHTML = `
+    <div class="tool"><span aria-hidden="true" class="icon">${tool.name[0]}</span>
+      <div><h3>${tool.name}</h3><small>${tool.price}</small></div>
+    </div>
+    <p>${tool.what}</p>
+    <div>${tool.stage.map(stage=>`<span class="badge">${stage}</span>`).join('')}</div>
+    <div class="actions"><a href="${tool.url}" target="_blank" rel="noopener noreferrer">Visit tool ↗</a></div>`;
+  if (!comparing) {
+    const button = document.createElement('button');
+    button.setAttribute('aria-label','Compare ' + tool.name);
+    button.onclick = () => {
+      if (selected.has(tool)) selected.delete(tool);
+      else selected.add(tool);
+      updateSelection();
+    };
+    button.dataset.index = data.tools.indexOf(tool);
+    el.querySelector('.actions').append(button);
+  }
+  return el;
+}
+
+function updateSelection() {
+  const n = selected.size;
+  byId('tray').hidden = !n;
+  byId('summary').textContent = n === 1 ? 'Pick one more' : n + ' of 3 selected';
+  byId('compare').disabled = n < 2;
+  for (const btn of rowsEl.querySelectorAll('button[data-index]')) {
+    const active = selected.has(data.tools[btn.dataset.index]);
+    btn.textContent = active ? '✓ Selected' : '+ Compare';
+    btn.disabled = n === 3 && !active;
+    btn.setAttribute('aria-pressed',active);
+  }
+}
+
+byId('clear').onclick = () => {selected.clear(); updateSelection();};
+byId('compare').onclick = () => {
+  byId('choices').replaceChildren(...Array.from(selected, tool => card(tool,true)));
+  dialog.showModal();
+};
+byId('close').onclick = () => dialog.close();
+
 function render() {
   const tools = filtered();
-  rowsEl.innerHTML = '';
-  tools.forEach(t => {
-    const row = document.createElement('div');
-    row.className = 'row grid';
-    row.innerHTML = `
-      <div><strong>${t.name}</strong></div>
-      <div>${t.what || ''}</div>
-      <div>${(t.stage || []).map(s => `<span class="badge">${s}</span>`).join('')}</div>
-      <div>${t.price || ''}</div>
-      <div><a href="${t.url}" target="_blank" rel="noopener noreferrer">Open tool →</a></div>
-    `;
-    rowsEl.appendChild(row);
-  });
-  countEl.textContent = `${tools.length} shown • ${data.tools.length} total`;
+  rowsEl.replaceChildren(...tools.map(tool => card(tool)));
+  if (!tools.length) rowsEl.textContent = 'No matches. Try another task or reset your filters.';
+  countEl.textContent = tools.length + (tools.length === 1 ? ' tool' : ' tools');
+  exportBtn.disabled = !tools.length;
+  for (const btn of tasks.children) btn.setAttribute('aria-pressed',btn.value === categorySelect.value);
+  updateSelection();
 }
 
 [searchInput, categorySelect, priceSelect].forEach(el => el.addEventListener('input', render));
